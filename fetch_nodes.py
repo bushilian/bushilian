@@ -658,6 +658,10 @@ def main(argv=None):
         alive = verified
 
     renamed = [rename_node(uri) for _, uri in alive]
+    if not renamed:
+        print("ERROR: no nodes passed the tests; keeping the old "
+              "subscription untouched", file=sys.stderr)
+        return 1
     blob = base64.b64encode("\n".join(renamed).encode("utf-8")).decode("ascii")
     with open(args.out, "w", encoding="utf-8") as fh:
         fh.write(blob + "\n")
